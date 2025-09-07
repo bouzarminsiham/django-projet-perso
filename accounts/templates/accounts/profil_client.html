@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon profil</title>
+    <link rel="stylesheet" href="{% static 'accounts/profil_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <script>
+        function activerEdition() {
+            document.querySelectorAll(".editable").forEach(el => {
+                el.removeAttribute("readonly");  // rendre modifiable
+            });
+            document.getElementById("btn-modifier").style.display = "none";
+            document.getElementById("btn-enregistrer").style.display = "block";
+        }
+
+        function togglePasswordFields() {
+            document.getElementById("password-fields").style.display = "block";
+        }
+    </script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'accueil' %}">Retourner</a>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h1>Mon profil</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Nom d'utilisateur :</label>
+        <input type="text" value="{{ request.user.username }}" readonly>
+
+        <label>Email :</label>
+        <input type="email" value="{{ request.user.email }}" readonly>
+
+        <label>Nom complet :</label>
+        <input type="text" name="full_name" value="{{ request.user.full_name }}" class="editable" readonly>
+
+        <label>Téléphone :</label>
+        <input type="text" name="phone" value="{{ request.user.phone }}" class="editable" readonly>
+
+        <label>Service :</label>
+        <textarea name="address" class="editable" readonly>{{ request.user.service }}</textarea>
+
+        <button type="button"  id="btn-modifier"  class="modifier" onclick="activerEdition()">Modifier</button>
+        <button type="submit" class="primary" id="btn-enregistrer" style="display:none;">Enregistrer</button>
+
+        <hr>
+
+        <button type="button" class="secondary" onclick="togglePasswordFields()">Changer le mot de passe</button>
+
+        <div id="password-fields" style="display:none;">
+            <label>Nouveau mot de passe :</label>
+            <input type="password" name="new_password">
+
+            <label>Confirmer nouveau mot de passe :</label>
+            <input type="password" name="confirm_password">
+
+            <button type="submit" name="change_password" class="secondary">Mettre à jour le mot de passe</button>
+        </div>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accueil Principale</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'principale/style.css' %}">
+</head>
+<body>
+
+    
+
+    <div class="navbar">
+        <img src="{% static 'principale/images/logo.png' %}" alt="FixIT Logo" class="logo">
+        <ul>
+            <li> <a href="{% url 'login' %}">se connecter</a> </li>
+            <li><img src="{% static 'principale/images/mode.png' %}" alt="mode Logo" class="mode"></li>
+        </ul>
+    </div>
+
+
+    <div class="bienvenue">
+    <h1>Bienvenue sur FixIT </h1>
+    <h3>votre plateforme pour consulter l'état de votre matériel et obtenir un support rapide et fiable.</h3>
+    </div>
+    
+
+    <div  class="functions-container">
+        <div>
+            <h3>Recherche de matériel</h3>
+            <p>Saisir le numéro de série pour retrouver les informations complètes du matériel.</p>
+        </div>
+        <div>
+            <h3>Consultation des informations techniques</h3>
+            <p>Voir le modèle, les caractéristiques, la date d'achat et l'état de la garantie.</p>
+        </div>
+        <div>
+            <h3>Historique des pannes et interventions</h3>
+            <p>Accéder à la liste des problèmes passés et des solutions appliquées.</p>
+        </div>
+        <div>
+            <h3>Déclaration de panne en ligne</h3>
+            <p>Remplir un formulaire pour signaler un problème.</p>
+        </div>
+        <div>
+            <h3>Suivi des tickets</h3>
+            <p>Voir le statut de chaque demande (en attente, en cours, résolue).</p>
+        </div>    
+    </div>
+
+
+    <div class="passage">
+        <h1>Trouvez votre matériel en un clic ! </h1> <h3>Utilisez notre barre de recherche pour accéder à toutes les infos dont vous avez besoin.</h3> 
+    </div>
+
+
+    <div class="search-container">
+        <h1>Recherche</h1>
+        <p>Entrez le numéro de série de votre matériel pour afficher ses informations et son historique.</p>
+        <form class="search-form" method="GET" action="{% url 'search' %}">
+            <input type="text" name="query" placeholder="Rechercher...">
+            <button type="submit">Chercher</button>
+        </form>
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <p><strong>FixIT - Support matériel</strong></p>
+            <p>Email : <a href="mailto:support@fixit.com">support@fixit.com</a> | Tel : <a href="tel:+33123456789">+33 1 23 45 67 89</a></p>
+            <p>© 2025 FixIT. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

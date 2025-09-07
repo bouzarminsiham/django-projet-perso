@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne\dashboard_style.css' %}">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'logout' %}">se déconneter</a>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <h1>Tableau de bord</h1>
+    <div class="container">
+        <a href="{% url 'clients' %}">
+            <div>
+                <img src="{% static 'panne/images/clients.svg' %}" alt="clients icone" class="clients">
+                <p>employés</p>
+            </div>
+        </a>
+
+        <a href="{% url 'materiels' %}">
+            <div>
+                <img src="{% static 'panne/images/materiel.svg' %}" alt="materiel icone" class="materiel">
+                <p>Matériels</p>
+            </div>
+        </a>
+
+        <a href="{% url 'pannes' %}">
+            <div>
+                <img src="{% static 'panne/images/panne.svg' %}" alt="panne icone" class="panne">
+                <p>Pannes déclarés</p>
+            </div>
+        </a>
+     
+
+    </div>
+    
+    
+</body>
+</html>

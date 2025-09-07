@@ -1,0 +1,84 @@
+body {
+    background-color: #F8F9FA;
+    margin: 0;
+
+}
+
+form {
+    background: white;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    width: 500px;
+    color: rgb(52, 73, 94);
+    margin: auto;
+}
+
+label {
+    font-weight:bold;
+    display: block;
+    margin-top: 1rem;
+    font-size: large;
+}
+
+input,textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #DDE1E6;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 0.6rem;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #4645a0;
+}
+
+h1 {
+    text-align: center;
+    color: #34495E;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+
+::placeholder {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: medium;
+}
+
+
+
+/* noveau */
+select {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background-color: white;
+    font-size: 1rem;
+    
+    cursor: pointer;
+}
+
+option {
+    padding: 0.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: red;
+}
+a:hover {
+    text-decoration: underline;
+}
+

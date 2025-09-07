@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/commun_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="{% static 'panne/confirme_delete.js' %}"></script>
+    <script src="{% static 'panne/script.js' %}"></script>
+
+
+    <title>Document</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'accueil' %}">Retourner</a>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    <h1>Mes pannes</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Matériel</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for panne in pannes %}
+                <tr class="client-row" onclick="toggleDetails('client-{{ forloop.counter }}')">
+                    <td>{{ panne.materiel }}</td>
+                    <td>{{ panne.get_priorite_display }}</td>
+                    <td>{{ panne.get_statut_display }}</td>
+                    <td>{{ panne.date_signalement|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        {% if panne.statut == 'nouvelle' %}
+                            <a href="{% url 'modifier_panne' panne.pk %}" onclick="event.stopPropagation()">Modifier</a>|
+                            <button class="button" onclick="event.stopPropagation(); openDeleteModal('pannes', '{{ panne.pk }}')">Supprimer</button>
+                        {% else %}
+                            <span style="color: gray;">Non modifiable</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr id="client-{{ forloop.counter }}" class="details" style="display: none;">
+                    <td colspan="5">
+                        <strong>Description :</strong> <br>{{ panne.description }}
+                        <br><br>
+                        {% if panne.remarque_admin %}
+                            <div class="remarque-admin">
+                                <strong>Remarque de l'administrateur :</strong><br>
+                                {{ panne.remarque_admin }}
+                            </div>
+                        {% else %}
+                            <em>Aucune remarque de l'administrateur pour le moment.</em>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">Aucune panne déclarée.</td>
+                </tr>
+            {% endfor %}
+        </tbody>           
+    </table>
+    
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <p>Voulez-vous vraiment supprimer cette panne ?</p>
+            <button class="delete-btn" type="button" onclick="confirmDelete()">Oui</button>
+            <button class="cancel-btn" onclick="closeDeleteModal()">Annuler</button>
+        </div>
+    </div>
+    
+
+</body>
+</html>

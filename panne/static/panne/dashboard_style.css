@@ -1,0 +1,110 @@
+body {
+    background-color: #F8F9FA;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin: 0;
+}
+
+.navbar {
+    height: 80px;
+    background: linear-gradient(135deg, #F8F9FA 20%, #007BFF 70%, #2C3E50 100%);
+    display: flex;
+    justify-content: end;
+    align-items: center; /* centre verticalement */
+    padding: 0 20px; /* espace intérieur */
+}
+
+.navbar a {
+    font-size: large;
+    color: #fff;
+    margin-right: 20px;
+    padding: 10px 15px; /* agrandit zone cliquable */
+    border-radius: 6px;
+    transition: all 0.3s ease; /* transition douce */
+}
+
+.navbar a:hover {
+    background-color: #F8F9FA;  /* fond blanc */
+    color: #007BFF;          /* texte bleu */
+}
+
+
+h1, p {
+    color: rgb(52, 73, 94);
+    text-align: center;
+}
+
+h1 {
+    margin: 70px 0 30px 0; /* marge en haut et en bas */
+    font-size: 2.8em;        /* plus grand que la valeur par défaut */
+    font-weight: bold;     /* pour un titre bien visible */
+    line-height: 1.2;      /* pour un meilleur espacement vertical */
+}
+
+
+p {
+    font-size: larger;
+    font-weight: bold;
+    margin: 10px 0;
+
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;  /* espace entre les cercles */
+    margin-top: 40px;
+}
+
+.container div {
+    width: 200px;        /* largeur fixe pour garder la forme */
+    height: 200px;       /* même valeur → cercle parfait */
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column; /* image + texte en colonne */
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+.container div:hover {
+    background-color: #8fa1b3;
+    transform: scale(1.05);
+}
+
+.container div:hover p {
+    color: white;
+}
+
+img {
+    max-width: 80px;  /* taille des icônes */
+    height: auto;
+    margin-bottom: 15px;
+}
+
+a{
+    text-decoration: none;
+}
+
+/* style mssg */
+
+.message {
+    max-width: 500px;
+    margin: 1rem auto;
+    padding: 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}

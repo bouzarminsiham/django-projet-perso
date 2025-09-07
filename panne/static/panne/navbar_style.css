@@ -1,0 +1,46 @@
+.navbar {
+    height: 80px;
+    background: linear-gradient(135deg, #F8F9FA 70%, #007BFF 90%, #2C3E50 100%);
+    font-family: 'Times New Roman', Times, serif;
+    display: flex;
+    justify-content: end;
+    align-items: center; /* centre verticalement */
+    padding: 0 20px; /* espace intérieur */
+}
+
+.navbar a {
+    font-size: large;
+    color: #fff;
+    margin-right: 20px;
+    padding: 10px 15px; /* agrandit zone cliquable */
+    border-radius: 6px;
+    transition: all 0.3s ease; /* transition douce */
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    background-color: #F8F9FA;  /* fond blanc */
+    color: #007BFF;          /* texte bleu */
+}
+
+
+/* style mssg */
+
+.message {
+    max-width: 500px;
+    margin: 1rem auto;
+    padding: 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}

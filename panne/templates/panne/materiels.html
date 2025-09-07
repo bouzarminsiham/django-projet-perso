@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/commun_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <script src="{% static 'panne/script.js' %}"></script>
+    <script src="{% static 'panne/confirme_delete.js' %}"></script>
+
+
+    <title>Matériels</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'dashboard' %}">Retourner</a>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <h1>Liste des Matériels</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th >Numéro de série</th>
+                <th>Marque</th>
+                <th >Modèle</th>
+                <th >Type</th>     
+                <th class="img">
+                    <a href="{% url 'materiel_create' %}">
+                        <img src="{% static 'panne/images/ajout.png' %}" alt="ajout matériel" class="ajout">
+                    </a>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for materiel in materiels %}
+            <tr class="materiel-row" onclick="toggleDetails('materiel-{{ forloop.counter }}')">
+                <td>{{ materiel.numero_serie }}</td>
+                <td>{{ materiel.marque }}</td>
+                <td>{{ materiel.modele }}</td>
+                <td>{{ materiel.type_materiel }}</td>
+                <td>
+                    {% if materiel.pk %}
+                        <a href="{% url 'materiel_update' materiel.pk %}" onclick="event.stopPropagation()">Modifier</a> |
+                        <!-- new_methode -->
+                        <button class="button" type="button" onclick="event.stopPropagation(); openDeleteModal('materiels', '{{ materiel.pk }}')">Supprimer</button>
+                    {% else %}
+                        (non sauvegardé)
+                    {% endif %}
+                </td>
+            </tr>
+            <tr id="materiel-{{ forloop.counter }}" class="details" style="display: none;">
+                <td colspan="5">
+                    <strong>Caractéristiques :</strong> {{ materiel.caracteristiques }} <br>
+                    <strong>Date d'achat :</strong> {{ materiel.date_achat }} <br>
+                    <strong>Fin de garantie :</strong> {{ materiel.garantie_fin }}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Aucun matériel trouvé.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <p>Voulez-vous vraiment supprimer ce matériel ?</p>
+            <button class="delete-btn" type="button" onclick="confirmDelete()">Oui</button>
+            <button class="cancel-btn" onclick="closeDeleteModal()">Annuler</button>
+        </div>
+    </div>
+
+
+</body>
+</html>

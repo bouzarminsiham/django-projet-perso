@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'accounts/style4.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+
+    <title>Inscription</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'login' %}">Retourner</a>
+    </div>
+    <div class="global">
+        
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <div class="carte">
+            <div class="form">
+                <form class="search-form" method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    
+                    <h2>s'inscrire</h2>
+
+                    <label for="username">nom d'utilisateur</label> <br>
+                    <input type="text" id="username" name="username" placeholder="nom d'utilisateur" required> <br>
+
+                    <label for="full_name">Nom complet</label><br>
+                    <input type="text" id="full_name" name="full_name" placeholder="Nom complet" required><br>
+
+                    <label for="phone">Téléphone</label><br>
+                    <input type="text" id="phone" name="phone" placeholder="Téléphone" required><br>
+
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" placeholder="email" required><br>
+
+                    <label for="service">Service</label><br>
+                    <textarea id="service" name="service" placeholder="Votre service" required></textarea><br>
+
+                    <label for="password1">Mot de passe</label><br>
+                    <input type="password" name="password1" id="password1" placeholder="Mot de passe" required><br>
+
+                    <label for="password2">Confirmer mot de passe</label><br>
+                    <input type="password" name="password2" id="password2" placeholder="Confirmer mot de passe" required><br>
+
+                    <button type="submit">Créer un compte</button>
+                    
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+
+</body>
+</html>

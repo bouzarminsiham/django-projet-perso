@@ -1,0 +1,158 @@
+body {
+    margin: 0 0;
+    font-size: large;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: rgb(52, 73, 94);
+}
+
+/* lllllllllllllllllllllllllllllllllllllllllllllll */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(300deg, #007BFF, #2C3E50);
+    padding: 20px 20px;
+  
+}
+
+.navbar  ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+  
+}
+
+.navbar .logo {
+    height: 60px;
+}
+.navbar .mode {
+    height: 25px;
+}
+
+.navbar li {
+  padding: 0 15px;
+  
+}
+.navbar a {
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+.navbar a:hover {
+    background-color: #F8F9FA;
+    color: #007BFF;
+}
+
+.navbar  ul  a {
+    text-decoration: none;
+    color: #fff;
+}
+
+
+
+/* llllllllllllllllllllllllllllllllllllll */
+
+
+
+/* hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh */
+.footer {
+    background: linear-gradient(to right, #007BFF, #2C3E50);
+    color: #ffffff; /* texte blanc */
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+.footer a {
+    color: #1abc9c; /* couleur accent pour les liens */
+    text-decoration: none;
+    
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh */
+
+
+
+.reponse {
+    /* border: 2px solid red; */
+    width: 60%;
+    text-align: center;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+    
+    
+
+}
+
+.reponse div {
+    border: 1px solid #DDE1E6;
+    background-color: #F8F9FA;
+    border-radius: 10px;
+ 
+}
+
+.connexion {
+    background-color: #ffffff;
+    width: 60%;
+    text-align: center;
+    margin: 20px auto 0 auto;
+    display: flex;
+}
+
+
+
+
+.attention {
+    width: 90px;
+}
+
+.connexion p {
+    font-size: larger;
+}
+
+.button {
+
+    cursor: pointer;
+    width:max-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007BFF;
+    border: none;
+}
+
+.btn {
+    text-decoration: none;
+    color: white;
+
+}
+
+.button:hover {
+    background-color: #4645a0;
+}
+.empty {
+    text-align: center;
+}
+
+.not_found {
+    width: 30%;
+    margin-left: 35%;
+    margin-top: 70px;
+    margin-bottom: 40px;
+    
+}
+.retourner {
+    margin-bottom: 100px;
+}
+
+ ul {
+    list-style: none;
+ }

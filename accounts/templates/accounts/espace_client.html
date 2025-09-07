@@ -1,0 +1,46 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'panne\dashboard_style.css' %}">
+
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'logout' %}">Se déconnecter</a>
+    </div>
+    
+    <h1>Bienvenue, {{ request.user.full_name }}</h1>
+    
+    <div class="container">
+        <!-- Mon profil -->
+        <a href="{% url 'profil_client' %}">
+            <div>
+                <img src="{% static 'panne/images/user.svg' %}" alt="profil icone">
+                <p>Mon profil</p>
+            </div>
+        </a>
+
+        <!-- Mes pannes -->
+        <a href="{% url 'mes_pannes' %}">
+            <div>
+                <img src="{% static 'panne/images/panne.svg' %}" alt="panne icone">
+                <p>Mes pannes</p>
+            </div>
+        </a>
+
+        <!-- Déclarer une panne -->
+        <a href="{% url 'nouvelle_panne' %}">
+            <div>
+                <img src="{% static 'panne/images/nouveau.svg' %}" alt="nouveau icone" >
+                <p class="nouveau">Déclarer <br> une panne</p>
+            </div>
+        </a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/commun_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="{% static 'panne/script.js' %}"></script>
+    <script src="{% static 'panne/confirme_delete.js' %}"></script>
+
+
+    <title>Pannes</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'dashboard' %}">Retourner</a>
+    </div>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <h1>Liste des Pannes</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="th">Employé</th>
+                <th class="th">Matériel</th>
+                <th class="th">Priorité</th>
+                <th class="th">Statut</th>
+                <th class="th">Date de signalement</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for panne in pannes %}
+        <tr class="panne-row" onclick="toggleDetails('panne-{{ forloop.counter }}')">
+            <td>{{ panne.client }}</td>
+            <td>{{ panne.materiel.numero_serie }}</td>
+            <td>{{ panne.priorite }}</td>
+            <td>{{ panne.statut }}</td>
+            <td>{{ panne.date_signalement }}</td>
+            <td>
+                {% if panne.pk %}
+                    <a href="{% url 'panne_update' panne.pk %}" onclick="event.stopPropagation()">Modifier</a> |
+                    <button class="button" onclick="event.stopPropagation(); openDeleteModal('pannes', '{{ panne.pk }}')">Supprimer</button>
+                {% else %}
+                    (non sauvegardé)
+                {% endif %}
+            </td>
+        </tr>
+        <tr id="panne-{{ forloop.counter }}" class="details" style="display: none;">
+            <td colspan="6">
+                <strong>Détails d'employé :</strong> {{ panne.client.full_name }}<br> 
+                <strong>Service employé :</strong> {{ panne.client.service }} <br>
+                <strong>Numéro d'employé :</strong>  {{ panne.client.phone }}  <br>
+                <strong>Détails du matériel :</strong> {{ panne.materiel.modele }} - {{ panne.materiel.marque }} <br>
+                <strong>Description complète :</strong> {{ panne.description }}
+            </td>
+        </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">Aucune panne déclarée.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <p>Voulez-vous vraiment supprimer cette panne ?</p>
+            <button class="delete-btn" type="button" onclick="confirmDelete()">Oui</button>
+            <button class="cancel-btn" onclick="closeDeleteModal()">Annuler</button>
+        </div>
+    </div>
+
+</body>
+</html>
