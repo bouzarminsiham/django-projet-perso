@@ -2,7 +2,8 @@ from django.db import models
 
 class Materiel(models.Model):
     # Identification
-    # image_materiel = models.ImageField()
+
+    # image = models.ImageField(upload_to="materiels/", blank=True, null=True)
 
     numero_serie = models.CharField(max_length=100, unique=True)
     
@@ -11,13 +12,7 @@ class Materiel(models.Model):
     modele = models.CharField(max_length=100)
 
     type_materiel = models.CharField(max_length=50)
-    # Caractéristiques techniques
-    # processeur = models.CharField(max_length=100, blank=True, null=True) #supprimer
-
-    # ram = models.CharField(max_length=20, blank=True, null=True) #supprimer
-
-    # stockage = models.CharField(max_length=50, blank=True, null=True) #supprimer
-
+    
     caracteristiques = models.TextField(blank=True, null=True)
 
     # Dates importantes
