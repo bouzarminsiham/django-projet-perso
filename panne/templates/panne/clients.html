@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" type="text/css" href="{% static 'panne/commun_style.css' %}">
-    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'accounts/new_navbar.css' %}">
     <meta name="csrf-token" content="{{ csrf_token }}">
     <script src="{% static 'panne/script.js' %}"></script>
     <script src="{% static 'panne/confirme_delete.js' %}"></script>
@@ -14,7 +14,7 @@
 </head>
 <body>
     <div class="navbar">
-        <a href="{% url 'dashboard' %}">Retourner</a>
+        <a href="{% url 'dashboard' %}">← Retourner</a>
     </div>
     {% if messages %}
         {% for message in messages %}
@@ -55,6 +55,7 @@
             <tr id="client-{{ forloop.counter }}" class="details" style="display: none;">
                 <td colspan="4">
                     <strong>Service :</strong> {{ client.service }} <br>
+                    <strong>Poste :</strong> {{ client.poste }} <br>
                     <strong>Nom Complet :</strong> {{ client.full_name }} <br>
                     <strong>Date d'inscription :</strong> {{ client.date_joined }}
                 </td>

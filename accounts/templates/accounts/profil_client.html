@@ -3,72 +3,470 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- modifier la page     <link rel="stylesheet" href="{% static 'accounts/profil_style.css' %}">
+      + pointer vers la nouvel page de navbar-->
+
     <title>Mon profil</title>
-    <link rel="stylesheet" href="{% static 'accounts/profil_style.css' %}">
-    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F8F9FA;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            /* background: rgba(255, 255, 255, 0.1); */
+            background:  #007BFF;
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar h2 {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 1rem 0rem;
+        }
+
+        .navbar a {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .page-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .profile-header h1 {
+            color: rgb(52, 73, 94);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-header p {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h2 {
+            color: rgb(52, 73, 94);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-section h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #007BFF 0%, #4645a0 100%);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgb(52, 73, 94);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #007BFF;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .form-group input[readonly],
+        .form-group textarea[readonly] {
+            background: #f8f9fa;
+            cursor: not-allowed;
+        }
+
+        .form-group input:not([readonly]),
+        .form-group textarea:not([readonly]) {
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007BFF 0%, #4645a0 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #007BFF;
+            border: 2px solid #007BFF;
+        }
+
+        .btn-secondary:hover {
+            background: #007BFF;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-tertiary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+            margin: 2.5rem 0;
+        }
+
+        .password-section {
+            display: none;
+            animation: slideDown 0.4s ease;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #e7f3ff;
+            color: #007BFF;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .profile-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar h2 {
+                font-size: 1rem;
+            }
+        }
+    </style>
     <script>
         function activerEdition() {
             document.querySelectorAll(".editable").forEach(el => {
-                el.removeAttribute("readonly");  // rendre modifiable
+                el.removeAttribute("readonly");
             });
             document.getElementById("btn-modifier").style.display = "none";
-            document.getElementById("btn-enregistrer").style.display = "block";
+            document.getElementById("btn-enregistrer").style.display = "flex";
+            document.getElementById("btn-annuler").style.display = "flex";
+        }
+
+        function annulerEdition() {
+            location.reload();
         }
 
         function togglePasswordFields() {
-            document.getElementById("password-fields").style.display = "block";
+            const passwordSection = document.getElementById("password-fields");
+            const btnToggle = document.getElementById("btn-toggle-password");
+            
+            if (passwordSection.style.display === "none" || passwordSection.style.display === "") {
+                passwordSection.style.display = "block";
+                btnToggle.textContent = "Annuler";
+            } else {
+                passwordSection.style.display = "none";
+                btnToggle.textContent = "Changer le mot de passe";
+            }
         }
     </script>
 </head>
 <body>
     <div class="navbar">
-        <a href="{% url 'accueil' %}">Retourner</a>
+        <h2>Mon Profil</h2>
+        <a href="{% url 'accueil' %}">← Retourner</a>
     </div>
-    {% if messages %}
-        {% for message in messages %}
-            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
-                {{ message }}
+
+    <div class="page-container">
+        <div class="profile-card">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="profile-header">
+                <h1>{{ request.user.full_name }}</h1>
+                <p>{{ request.user.poste }} - {{ request.user.service }}</p>
             </div>
-        {% endfor %}
-    {% endif %}
 
-    <h1>Mon profil</h1>
+            <form method="post">
+                {% csrf_token %}
 
-    <form method="post">
-        {% csrf_token %}
+                <div class="form-section">
+                    <h2>Informations de connexion</h2>
+                    
+                    <div class="form-group">
+                        <label>Nom d'utilisateur</label>
+                        <input type="text" value="{{ request.user.username }}" readonly>
+                        <div class="info-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Ce champ ne peut pas être modifié
+                        </div>
+                    </div>
 
-        <label>Nom d'utilisateur :</label>
-        <input type="text" value="{{ request.user.username }}" readonly>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" value="{{ request.user.email }}" readonly>
+                        <div class="info-badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Ce champ ne peut pas être modifié
+                        </div>
+                    </div>
+                </div>
 
-        <label>Email :</label>
-        <input type="email" value="{{ request.user.email }}" readonly>
+                <div class="divider"></div>
 
-        <label>Nom complet :</label>
-        <input type="text" name="full_name" value="{{ request.user.full_name }}" class="editable" readonly>
+                <div class="form-section">
+                    <h2>Informations personnelles</h2>
+                    
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" name="full_name" value="{{ request.user.full_name }}" class="editable" readonly>
+                    </div>
 
-        <label>Téléphone :</label>
-        <input type="text" name="phone" value="{{ request.user.phone }}" class="editable" readonly>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="text" name="phone" value="{{ request.user.phone }}" class="editable" readonly>
+                    </div>
 
-        <label>Service :</label>
-        <textarea name="address" class="editable" readonly>{{ request.user.service }}</textarea>
+                    <div class="form-group">
+                        <label>Service</label>
+                        <textarea name="service" class="editable" readonly>{{ request.user.service }}</textarea>
+                    </div>
 
-        <button type="button"  id="btn-modifier"  class="modifier" onclick="activerEdition()">Modifier</button>
-        <button type="submit" class="primary" id="btn-enregistrer" style="display:none;">Enregistrer</button>
+                    <div class="form-group">
+                        <label>Poste</label>
+                        <textarea name="poste" class="editable" readonly>{{ request.user.poste }}</textarea>
+                    </div>
+                </div>
 
-        <hr>
+                <div class="button-group">
+                    <button type="button" id="btn-modifier" class="btn btn-primary" onclick="activerEdition()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                        Modifier mes informations
+                    </button>
+                    <button type="submit" id="btn-enregistrer" class="btn btn-primary" style="display:none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Enregistrer
+                    </button>
+                    <button type="button" id="btn-annuler" class="btn btn-secondary" style="display:none;" onclick="annulerEdition()">
+                        Annuler
+                    </button>
+                </div>
 
-        <button type="button" class="secondary" onclick="togglePasswordFields()">Changer le mot de passe</button>
+                <div class="divider"></div>
 
-        <div id="password-fields" style="display:none;">
-            <label>Nouveau mot de passe :</label>
-            <input type="password" name="new_password">
+                <div class="form-section">
+                    <h2>Sécurité</h2>
+                    <button type="button" id="btn-toggle-password" class="btn btn-tertiary" onclick="togglePasswordFields()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Changer le mot de passe
+                    </button>
 
-            <label>Confirmer nouveau mot de passe :</label>
-            <input type="password" name="confirm_password">
+                    <div id="password-fields" class="password-section">
+                        <div class="form-group">
+                            <label>Nouveau mot de passe</label>
+                            <input type="password" name="new_password" placeholder="Entrez votre nouveau mot de passe">
+                        </div>
 
-            <button type="submit" name="change_password" class="secondary">Mettre à jour le mot de passe</button>
+                        <div class="form-group">
+                            <label>Confirmer le nouveau mot de passe</label>
+                            <input type="password" name="confirm_password" placeholder="Confirmez votre nouveau mot de passe">
+                        </div>
+
+                        <button type="submit" name="change_password" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Mettre à jour le mot de passe
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
-    </form>
-
+    </div>
 </body>
 </html>

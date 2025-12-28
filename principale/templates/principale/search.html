@@ -5,22 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="{% static 'principale/style2.css' %}">
-
+    <script src="{% static 'principale/dark_mode.js' %}"></script>
     <title>search</title>
 </head>
 
-    <!-- {% if results %}
-        {%for materiel in results %}
-        <p>{{materiel.numero_serie}}</p>
-        <p>{{materiel.modele}}</p>
-        <p>{{materiel.caracteristiques}}</p>
-        <p>{{materiel.date_achat}}</p>
-        <p>{{materiel.garantie_fin}}</p>
-
-        {%endfor%}
-    {% else %}
-        <p>Aucun matériel trouvé.</p>
-    {% endif %} -->
 <body>
     <div class="navbar">
         <img src="{% static 'principale/images/logo.png' %}" alt="FixIT Logo" class="logo">
@@ -31,44 +19,42 @@
     </div>
     {% for materiel in results %}
         <div class="reponse">
-            
+            <!-- Colonne gauche -->
+            <div class="col-gauche">
+                {% if materiel.image %}
+                    <img src="{{ materiel.image.url }}" alt="{{ materiel.nom }}">
+                {% endif %}
                 <h1>{{ materiel.marque }} {{ materiel.modele }}</h1>
-                <div>
-                    <h3>Identification</h3>
-                    <p>N° série : {{ materiel.numero_serie }}</p>
-                    <p>type materiel : {{materiel.type_materiel}}</p>
-                </div>
-                <div>
+                <p><strong>N° série :</strong> {{ materiel.numero_serie }}</p>
+                <p><strong>Type matériel :</strong> {{ materiel.type_materiel }}</p>
+            </div>
+
+            <!-- Colonne droite -->
+            <div class="col-droite">
+                <div class="section">
                     <h3>Caractéristiques techniques</h3>
-                    <p> Processor : {{materiel.processeur}}</p>
-                    <p>Ram : {{materiel.ram}}</p>
-                    <p>Stockage : {{materiel.stockage}}</p>
-                    <p>Caracteristiques : {{materiel.caracteristiques}}</p>
+                    <p>{{ materiel.caracteristiques }}</p>
                 </div>
-                <div>
+
+                <div class="section">
                     <h3>Dates importantes</h3>
-                    <p>Date d'achat : {{materiel.date_achat}}</p>
-                    <p>Date de fin de garantie : {{materiel.garantie_fin}}</p>
+                    <p>Date d'achat : {{ materiel.date_achat }}</p>
+                    <p>Fin de garantie : {{ materiel.garantie_fin }}</p>
                 </div>
-                <div>
+
+                <div class="section">
                     <h3>Historique des interventions</h3>
                     <ul>
                         {% for panne in historique %}
-                            <li>{{ panne.date_signalement }} ---- {{ panne.statut }} </li>
+                            <li>{{ panne.date_signalement }} — {{ panne.statut }}</li>
                         {% empty %}
                             <li>Aucune panne enregistrée</li>
                         {% endfor %}
                     </ul>
                 </div>
-
-                
-        
-
-
-
-
-            
+            </div>
         </div>
+
 
         
         <div class="connexion">
@@ -79,18 +65,18 @@
 
         
         <div class="button">
-            <a href="{% url 'login' %}" class="btn">Se connecter maintenant</a>
-        </div>
+            <a href="{% url 'home' %}" class="btn">Retourner à la page précédente </a>
+        </div> 
 
 
     
     {% empty %}
-        <h2 class="empty">Aucun matériel trouvé pour "{{ query }}"</h2>
-        <h3 class="empty">Veuillez s'il vous plait vérifier le numéro de série du materiel</h3>
-        <img src="{% static 'principale/images/notFound.svg'%}" alt="Not Found Icone" class="not_found">
-        <div class="button retourner">
-            <a href="{% url 'home' %}" class="btn">Retourner à la page précédente </a>
-        </div>
+            <h2 class="empty">Aucun matériel trouvé pour "{{ query }}"</h2>
+            <h3 class="empty">Veuillez s'il vous plait vérifier le numéro de série du materiel</h3>
+            <img src="{% static 'principale/images/notFound.svg'%}" alt="Not Found Icone" class="not_found">
+            <div class="button">
+                <a href="{% url 'home' %}" class="btn">Retourner à la page précédente </a>
+            </div>    
     {% endfor %}        
     
 
@@ -109,7 +95,7 @@
 
     <footer class="footer">
         <div class="footer-content">
-            <p><strong>FixIT – Support matériel</strong></p>
+            <p><strong>FixIT - Support matériel</strong></p>
             <p>Email : <a href="mailto:support@fixit.com">support@fixit.com</a> | Tel : <a href="tel:+33123456789">+33 1 23 45 67 89</a></p>
             <p>© 2025 FixIT. Tous droits réservés.</p>
         </div>

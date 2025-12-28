@@ -1,27 +1,54 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un matériel</title>
     <link rel="stylesheet" href="{% static 'panne/form_style.css' %}">
-    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'accounts/new_navbar.css' %}">
+
 </head>
 <body>
     <div class="navbar">
-        <a href="{% url 'materiels' %}">Retourner</a>
+        <a href="javascript:history.back()">
+            ← Retourner
+        </a>
     </div>
-    {% if messages %}
-        {% for message in messages %}
-            <p class="message {{ message.tags }}">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-    <h1>{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un matériel</h1>
-    <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Enregistrer</button>
-    </form>
 
+    <div class="page-container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>{% if form.instance.pk %}Modifier un matériel{% else %}Ajouter un matériel{% endif %}</h1>
+                <p>{% if form.instance.pk %}Modifiez les informations du matériel{% else %}Remplissez les informations du nouveau matériel{% endif %}</p>
+            </div>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                
+                <div class="button-group">
+                    <button type="submit">
+                        {% if form.instance.pk %}
+                            Mettre à jour
+                        {% else %}
+                            Ajouter le matériel
+                        {% endif %}
+                    </button>
+                    <a href="{% url 'materiels' %}" class="btn-cancel">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

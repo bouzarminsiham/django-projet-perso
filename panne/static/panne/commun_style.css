@@ -63,6 +63,10 @@ tr.details {
     background-color: #ffff;
 }
 
+tr.details td img {
+    max-width: 200px;
+}
+
 tr.details td {
     font-size: 1.2em;
     color: #34495E;

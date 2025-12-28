@@ -1,15 +1,24 @@
-body {
-    margin: 0 0;
-    font-size: large;
+/* -------- RESET -------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: rgb(52, 73, 94);
 }
 
-/* lllllllllllllllllllllllllllllllllllllllllllllll */
+body {
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    font-size: large;
+}
+
+/* -------- NAVBAR -------- */
 .navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    /* background-color: rgb(44, 62, 80); */
     background: linear-gradient(300deg, #007BFF, #2C3E50);
     padding: 20px 20px;
   
@@ -17,6 +26,7 @@ body {
 
 .navbar  ul {
     display: flex;
+    list-style: none; /* remove bullets */
     padding: 0;
     margin: 0;
     align-items: center;
@@ -32,127 +42,240 @@ body {
 
 .navbar li {
   padding: 0 15px;
-  
+ 
+  line-height: 0; /* enlève l'extra space */
 }
+
 .navbar a {
     padding: 10px 20px;
     border-radius: 5px;
 }
 .navbar a:hover {
+    /* color: #2C3E50; */
     background-color: #F8F9FA;
     color: #007BFF;
 }
 
 .navbar  ul  a {
     text-decoration: none;
-    color: #fff;
+    color: #ffff;
 }
 
+/* -------- CONTAINER 2 COL -------- */
+.reponse {
+    background: #fff;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;  /* gauche 1/3, droite 2/3 */
+    gap: 30px;
+}
 
+/* -------- COLONNE GAUCHE -------- */
+.col-gauche {
+    text-align: center;
+    border-right: 1px solid #e5e7eb;
+    padding-right: 20px;
+}
 
-/* llllllllllllllllllllllllllllllllllllll */
+.col-gauche img {
+    display: block;
+    margin: 0 auto 15px;
+    max-width: 220px;
+    border-radius: 10px;
+}
 
+.col-gauche h1 {
+    color: #2563eb;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
 
+.col-gauche p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+}
 
-/* hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh */
+/* -------- COLONNE DROITE -------- */
+.col-droite .section {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.col-droite h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.col-droite p {
+    margin: 5px 0;
+}
+
+.col-droite ul {
+    padding-left: 20px;
+}
+
+.col-droite li {
+    margin: 6px 0;
+}
+
+/* -------- CONNEXION -------- */
+.connexion {
+    background: #fff8e1;
+    border: 1px solid #fcd34d;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1100px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.connexion img {
+    height: 40px;
+}
+
+.connexion p {
+    flex: 1;
+}
+
+/* -------- BOUTON -------- */
+.button {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background .3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+/* -------- RESULTAT VIDE -------- */
+.empty {
+    text-align: center;
+    color: #555;
+    margin-top: 20px;
+}
+
+.not_found {
+    display: block;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* -------- FOOTER -------- */
 .footer {
     background: linear-gradient(to right, #007BFF, #2C3E50);
     color: #ffffff; /* texte blanc */
     text-align: center;
     padding: 20px 0;
     font-size: 14px;
-    margin-top: 40px;
 }
 
 .footer a {
     color: #1abc9c; /* couleur accent pour les liens */
     text-decoration: none;
-    
 }
 
 .footer a:hover {
     text-decoration: underline;
 }
 
-/* hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh */
+/* -------- RESPONSIVE -------- */
+@media (max-width: 900px) {
+    .reponse {
+        grid-template-columns: 1fr; /* repasse en une seule colonne */
+    }
 
-
-
-.reponse {
-    /* border: 2px solid red; */
-    width: 60%;
-    text-align: center;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    
-    
-    
-
+    .col-gauche {
+        border-right: none;
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
 }
 
-.reponse div {
-    border: 1px solid #DDE1E6;
-    background-color: #F8F9FA;
-    border-radius: 10px;
- 
-}
-
-.connexion {
-    background-color: #ffffff;
-    width: 60%;
-    text-align: center;
-    margin: 20px auto 0 auto;
-    display: flex;
+/* ----- MODE SOMBRE ----- */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #e5e7eb;
+    transition: background 0.3s, color 0.3s;
 }
 
 
-
-
-.attention {
-    width: 90px;
+/* NAVBAR sombre */
+body.dark-mode .navbar {
+    background: linear-gradient(300deg, #1e40af, #111827); /* bleu foncé -> gris anthracite */
+    color: #f5f5f5;
 }
 
-.connexion p {
-    font-size: larger;
+body.dark-mode .navbar a {
+    color: #f5f5f5;
 }
 
-.button {
-
-    cursor: pointer;
-    width:max-content;
-    margin: 0 auto;
-    padding: 10px 20px;
-    font-size: 16px;
-    background-color: #007BFF;
-    border: none;
+body.dark-mode .navbar a:hover {
+    color: #1f2937;
 }
 
-.btn {
-    text-decoration: none;
-    color: white;
-
+/* FOOTER sombre */
+body.dark-mode .footer {
+    background: linear-gradient(to right, #1e40af, #111827);
+    color: #e5e7eb;
 }
 
-.button:hover {
-    background-color: #4645a0;
-}
-.empty {
-    text-align: center;
+body.dark-mode .footer a {
+    color: #60a5fa;
 }
 
-.not_found {
-    width: 30%;
-    margin-left: 35%;
-    margin-top: 70px;
-    margin-bottom: 40px;
-    
-}
-.retourner {
-    margin-bottom: 100px;
+/* CARDS sombre */
+body.dark-mode .reponse {
+    background: #1f2937;  /* gris foncé */
+    color: #f3f4f6;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
 }
 
- ul {
-    list-style: none;
- }
+body.dark-mode .col-droite .section {
+    background: #374151;
+    border: 1px solid #4b5563;
+}
+
+/* Connexion sombre */
+body.dark-mode .connexion {
+    background: #2d2d2d;
+    border: 1px solid #fbbf24;
+    color: #facc15;
+}
+
+/* Bouton sombre */
+body.dark-mode .btn {
+    background: #3b82f6;
+    color: #fff;
+}
+
+body.dark-mode .btn:hover {
+    background: #2563eb;
+}
+
+body.dark-mode .not_found {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+body.dark-mode .empty {
+    color: #d1d5db;
+}

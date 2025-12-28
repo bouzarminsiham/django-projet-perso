@@ -119,6 +119,7 @@ def profil_client(request):
             user.full_name = request.POST.get("full_name")
             user.phone = request.POST.get("phone")
             user.service = request.POST.get("service")
+            user.poste = request.POST.get("poste")
             user.save()
             messages.success(request, "Profil mis à jour ✅")
             return redirect('profil_client')

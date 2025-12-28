@@ -3,14 +3,23 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="{% static 'panne/form_style.css' %}">
-    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <link rel="stylesheet" href="{% static 'accounts/modifier_panne_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'accounts/new_navbar.css' %}">
+
+    <!-- pointer vers la page à creer de navbar -->
+
+
     <title>Déclarer une panne</title>
 </head>
 <body>
-    <div class="navbar">
+    <!-- <div class="navbar">
         <a href="{% url 'accueil' %}">Retourner</a>
+    </div> -->
+    <div class="navbar">
+        <h2>Déclaration de panne</h2>
+        <a href="{% url 'accueil' %}">← Retourner</a>
     </div>
+
     <h1>Déclarer une panne</h1>
 
     <form method="post">

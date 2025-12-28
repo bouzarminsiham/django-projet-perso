@@ -1,26 +1,47 @@
 .navbar {
     height: 80px;
-    background: linear-gradient(135deg, #F8F9FA 70%, #007BFF 90%, #2C3E50 100%);
+    background: linear-gradient(300deg, #007BFF, #2C3E50);
     font-family: 'Times New Roman', Times, serif;
     display: flex;
-    justify-content: end;
+    align-items: center;
+    justify-content: space-between;
     align-items: center; /* centre verticalement */
     padding: 0 20px; /* espace intérieur */
 }
 
 .navbar a {
-    font-size: large;
-    color: #fff;
-    margin-right: 20px;
-    padding: 10px 15px; /* agrandit zone cliquable */
-    border-radius: 6px;
-    transition: all 0.3s ease; /* transition douce */
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
     text-decoration: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .navbar a:hover {
-    background-color: #F8F9FA;  /* fond blanc */
-    color: #007BFF;          /* texte bleu */
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.navbar .logo {
+    height: 60px;
+}
+.navbar li {
+  padding: 0 15px;
+ 
+  line-height: 0; /* enlève l'extra space */
+}
+.navbar  ul {
+    display: flex;
+    list-style: none; /* remove bullets */
+    padding: 0;
+    margin: 0;
+    align-items: center;
+  
 }
 
 

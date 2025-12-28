@@ -1,43 +1,63 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="{% static 'accounts/style3.css' %}">
     <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
-
     <title>Connexion</title>
 </head>
 <body>
     <div class="navbar">
-        <a href="{% url 'home' %}">Retourner</a>
+        <img src="{% static 'principale/images/logo.png' %}" alt="FixIT Logo" class="logo">
+        <ul>
+            <li> <a href="{% url 'home' %}">← Retourner</a> </li>
+        </ul>
     </div>
+    <!-- <div class="navbar">
+        <a href="{% url 'home' %}">Retourner</a>
+    </div> -->
+
     <div class="global">
         {% if messages %}
             {% for message in messages %}
                 <p class="message {{ message.tags }}">{{ message }}</p>
             {% endfor %}
         {% endif %}
-        <div class="carte">
-            <div class="form">
-                <form class="search-form" method="POST" action="{% url 'login' %}">
-                    {% csrf_token %}
-                    <h2>Se connecter</h2>
-                    <label for="username">nom d'utilisateur</label> <br>
-                    <input type="text" id="username" name="username" placeholder="nom d'utilisateur" required> <br>
-                    <label for="password">mot de passe</label> <br>
-                    <input type="password" name="password" id="password" placeholder="mot de passe" required> <br>
-                    <button type="submit">se connecter</button>
-                    <p class="compte">vous n'avez pas un compte ? <a href="{% url 'register' %}">s'inscrire</a></p>
-                    <p class="compte">mot de passe oublier ? <a href="&">récupérer mot de passe</a> </p>
 
-                </form>
-            </div>
+        <div class="carte">
+            <form class="form" method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                <h2>Se connecter</h2>
+                
+                <label for="username">Nom d'utilisateur</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Entrez votre nom d'utilisateur" 
+                    required
+                >
+                
+                <label for="password">Mot de passe</label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    id="password" 
+                    placeholder="Entrez votre mot de passe" 
+                    required
+                >
+                
+                <button type="submit">Se connecter</button>
+                
+                <p class="compte">Vous n'avez pas de compte ? <a href="{% url 'register' %}">S'inscrire</a></p>
+                <p class="compte">Mot de passe oublié ? <a href="{% url 'password_reset' %}">Récupérer</a></p>
+            </form>
         </div>
     </div>
-    <div class="footer"></div>
 
+    <div class="footer"></div>
 </body>
 </html>

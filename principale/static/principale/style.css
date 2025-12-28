@@ -1,6 +1,4 @@
 
-
-
 body {
     font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     /* background-color: #ffffff; */
@@ -9,9 +7,6 @@ body {
     background-color: #F8F9FA;
     font-size: large;
 }
-
-
-
 
 .functions-container {
     display: flex;
@@ -140,15 +135,6 @@ body {
     text-align: center;
 }
 
-/* .footer-content {
-    background-color: #2C3E50 ;
-    height: 200px;
-    color: #DDE1E6;
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-} */
-
 .footer {
     background: linear-gradient(to right, #007BFF, #2C3E50);
     color: #ffffff; /* texte blanc */
@@ -166,3 +152,92 @@ body {
     text-decoration: underline;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ----- MODE SOMBRE ----- */
+body.dark-mode {
+    background-color: #121212;
+    color: #e5e7eb;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark-mode .navbar {
+    background: linear-gradient(300deg, #1e40af, #111827); /* bleu foncé -> gris anthracite */
+    color: #f5f5f5;
+}
+
+body.dark-mode .navbar a {
+    color: #f5f5f5;
+}
+
+body.dark-mode .navbar a:hover {
+    color: #1f2937;
+}
+
+body.dark-mode .functions-container > div {
+    background-color: #1f2937; /* cartes foncées */
+    border: 1px solid #374151;
+    color: #e5e7eb;
+}
+
+body.dark-mode .search-container {
+    background-color: #1f2937;
+    color: #f3f4f6;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .search-container h1 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .search-form input[type="text"] {
+    background-color: #374151;
+    color: #f3f4f6;
+    border: 2px solid #4b5563;
+}
+
+body.dark-mode .search-form button {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+body.dark-mode .search-form button:hover {
+    background-color: #1d4ed8;
+}
+
+body.dark-mode .bienvenue, 
+body.dark-mode .passage {
+    color: #f3f4f6;
+}
+
+body.dark-mode .footer {
+    background: linear-gradient(to right, #1e40af, #111827);
+    color: #e5e7eb;
+}
+
+body.dark-mode .footer a {
+    color: #60a5fa;
+}

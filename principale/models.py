@@ -3,7 +3,8 @@ from django.db import models
 class Materiel(models.Model):
     # Identification
 
-    # image = models.ImageField(upload_to="materiels/", blank=True, null=True)
+    #ajouté --->
+    image = models.ImageField(upload_to="materiels/", blank=True, null=True)
 
     numero_serie = models.CharField(max_length=100, unique=True)
     

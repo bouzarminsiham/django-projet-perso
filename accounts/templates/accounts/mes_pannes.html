@@ -5,18 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="{% static 'panne/commun_style.css' %}">
-    <link rel="stylesheet" type="text/css" href="{% static 'panne/navbar_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'accounts/new_navbar.css' %}">
+
+    <!-- pointer vers la page à creer de navbar -->
     <meta name="csrf-token" content="{{ csrf_token }}">
     <script src="{% static 'panne/confirme_delete.js' %}"></script>
     <script src="{% static 'panne/script.js' %}"></script>
-
-
     <title>Document</title>
+
 </head>
 <body>
     <div class="navbar">
-        <a href="{% url 'accueil' %}">Retourner</a>
+        <h2>Mes Pannes</h2>
+        <a href="{% url 'accueil' %}">← Retourner</a>
     </div>
+
     {% if messages %}
         {% for message in messages %}
             <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">

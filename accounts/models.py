@@ -7,8 +7,6 @@ class CustomUser(AbstractUser):
         ('employé', 'Employé'), #Employé
     ]
     
-    # first_name = None
-    # last_name = None
 
 
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='employé')
@@ -16,6 +14,8 @@ class CustomUser(AbstractUser):
     phone = models.CharField(max_length=20, blank=True, null=True)
     # address = models.TextField(blank=True, null=True) #devenir servie ave possibilité de choix multiple des services
     service = models.CharField(max_length=100, blank=True, null=True)
+    poste = models.CharField(max_length=100, blank=True, null=True)
+
 
 
 
